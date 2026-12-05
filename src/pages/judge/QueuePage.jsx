@@ -166,7 +166,9 @@ export default function QueuePage() {
             }
 
             if (!trackId) {
-                setError("No track selected. Please choose a track to judge.");
+                setError(
+                    "No category selected. Please choose a category to judge.",
+                );
                 setIsLoading(false);
                 isFetchingRef.current = false;
                 return;
@@ -325,7 +327,7 @@ export default function QueuePage() {
                     type="search"
                     value={searchTerm}
                     onChange={(event) => setSearchTerm(event.target.value)}
-                    placeholder="Search title, track, table, session, facet..."
+                    placeholder="Search title, category, table, session, facet..."
                     className="w-full rounded-2xl border border-gray-300 bg-white px-4 py-3 text-sm text-[#55616D] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#00794C]/50"
                 />
             </div>
@@ -429,7 +431,7 @@ export default function QueuePage() {
                                     {submission.title}
                                 </p>
                                 <p className="text-xs text-[#55616D]">
-                                    Track: {submission.trackName}
+                                    Category: {submission.trackName}
                                 </p>
                                 <p className="text-xs text-[#55616D]">
                                     Scores received:{" "}
