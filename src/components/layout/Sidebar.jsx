@@ -20,6 +20,17 @@ export default function Sidebar({ isOpen, setIsOpen }) {
     }
 
     const links = [
+        // All users
+        ...(role != null
+            ? [
+                  {
+                      icon: HiUser,
+                      label: "My Profile",
+                      path: "/profile/userprofile",
+                  },
+              ]
+            : []),
+        // Specific roles
         ...(role === "student"
             ? [{ icon: HiHome, label: "Home", path: "/student" }]
             : []),

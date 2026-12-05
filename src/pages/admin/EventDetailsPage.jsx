@@ -414,7 +414,8 @@ export default function EventDetailsPage() {
                             Event Actions
                         </h2>
                         <p className="text-xs text-[#55616D] mb-4">
-                            Judges are managed at the event level, not by track.
+                            Judges are managed at the event level, not by
+                            category.
                         </p>
                         <div className="flex flex-wrap gap-2">
                             <Button
@@ -445,11 +446,11 @@ export default function EventDetailsPage() {
                     {/* Tracks */}
                     <div className="rounded-2xl border border-gray-200 bg-white shadow-md p-6">
                         <h2 className="text-lg font-bold text-[#004785] mb-4">
-                            Tracks
+                            Categories
                         </h2>
                         {!eventDetails.tracks.length && (
                             <p className="text-sm text-[#55616D]">
-                                No tracks for this event instance.
+                                No categories for this event instance.
                             </p>
                         )}
                         <ul className="space-y-3">
@@ -585,8 +586,9 @@ export default function EventDetailsPage() {
                             Danger Zone
                         </h2>
                         <p className="text-xs text-[#55616D] mb-4">
-                            Permanently delete this event and all of its tracks,
-                            submissions, scores, and judge assignments.
+                            Permanently delete this event and all of its
+                            categories, submissions, scores, and judge
+                            assignments.
                         </p>
                         <Button
                             variant="danger"

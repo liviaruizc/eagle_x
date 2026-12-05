@@ -42,7 +42,7 @@ export default function TrackSubmissionsPage() {
                     Add Submission
                 </h1>
                 <p className="text-[#55616D] mt-1 text-sm">
-                    Track: <span className="font-semibold">{trackName}</span>
+                    Category: <span className="font-semibold">{trackName}</span>
                 </p>
             </div>
 

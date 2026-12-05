@@ -151,7 +151,7 @@ export default function AdminProjectsPage() {
                     );
 
                     if (!selectedTrack) {
-                        setError("Track not found for this event.");
+                        setError("Category not found for this event.");
                         setProjects([]);
                         return;
                     }
@@ -280,7 +280,7 @@ export default function AdminProjectsPage() {
                             type="search"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            placeholder="Search title, participant, supervisor, track, table..."
+                            placeholder="Search title, participant, supervisor, category, table..."
                             className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-[#55616D] focus:outline-none focus:ring-2 focus:ring-[#00794C]/50"
                         />
                         <div className="flex items-center gap-2 md:mt-1 md:shrink-0">
@@ -403,7 +403,7 @@ export default function AdminProjectsPage() {
                         unscored.length - visibleUnscored.length,
                     );
                     const byTrack = visibleUnscored.reduce((acc, p) => {
-                        const key = p.track?.name ?? "Unknown Track";
+                        const key = p.track?.name ?? "Unknown Category";
                         if (!acc[key]) acc[key] = [];
                         acc[key].push(p);
                         return acc;
@@ -505,7 +505,7 @@ export default function AdminProjectsPage() {
                                     project.track?.name && (
                                         <p>
                                             <span className="font-semibold text-[#004785]">
-                                                Track:
+                                                Category:
                                             </span>{" "}
                                             {project.track.name}
                                         </p>

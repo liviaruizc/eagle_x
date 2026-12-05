@@ -18,12 +18,12 @@ import {
     updateSingleFacetSelection,
     isCollegeFacet,
     isMultiProgramFacet,
-} from "./signup/judgeSignupPageUtils.js";
+} from "../judge/signup/judgeSignupPageUtils.js";
 
 export default function JudgeProfilePage() {
     const navigate = useNavigate();
     const personId = sessionStorage.getItem("auth_person_id");
-
+    const role = sessionStorage.getItem("auth_role"); // Get role (participant, judge, organizer)
     const [events, setEvents] = useState([]);
     const [selectedEventId, setSelectedEventId] = useState(
         sessionStorage.getItem("judge_event_instance_id") ?? "",
@@ -238,7 +238,10 @@ export default function JudgeProfilePage() {
     return (
         <div className="mx-auto max-w-2xl p-6">
             <div className="mb-6">
-                <Button variant="outline" onClick={() => navigate("/judge")}>
+                <Button
+                    variant="outline"
+                    onClick={() => navigate("/" + [role])}
+                >
                     ← Back
                 </Button>
             </div>
