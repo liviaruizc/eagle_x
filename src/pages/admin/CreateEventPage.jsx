@@ -27,7 +27,7 @@ export default function CreateEventPage() {
                 setTrackTypes(data);
             } catch (trackTypeError) {
                 console.error(trackTypeError);
-                setError("Could not load track types from Supabase.");
+                setError("Could not load category types from Supabase.");
             }
         }
 
@@ -55,7 +55,7 @@ export default function CreateEventPage() {
         try {
             const result = await createEventHierarchyFromForm(formData);
             setCreateMessage(
-                `Created event instance ${result.eventInstanceId} with ${result.tracksCreated} tracks.`,
+                `Created event instance ${result.eventInstanceId} with ${result.tracksCreated} categories.`,
             );
             return true;
         } catch (createError) {
