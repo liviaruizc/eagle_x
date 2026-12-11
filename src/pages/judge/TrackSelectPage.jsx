@@ -18,7 +18,7 @@ export default function TrackSelectPage() {
                 setTracks(data);
             } catch (err) {
                 console.error(err);
-                setError("Could not load tracks.");
+                setError("Could not load categories.");
             } finally {
                 setLoading(false);
             }
@@ -35,23 +35,23 @@ export default function TrackSelectPage() {
         <div className="max-w-4xl mx-auto p-6">
             <div className="mb-8">
                 <h1 className="text-3xl font-bold text-[#004785]">
-                    Select a Track
+                    Select a Category
                 </h1>
                 <p className="text-[#55616D] mt-1">
-                    Choose a track to begin judging submissions.
+                    Choose a category to begin judging submissions.
                 </p>
             </div>
 
             {loading && (
                 <p className="text-[#55616D] text-center py-10">
-                    Loading tracks...
+                    Loading categories...
                 </p>
             )}
             {error && <p className="text-red-600 text-center py-4">{error}</p>}
 
             {!loading && !error && !tracks.length && (
                 <p className="text-[#55616D] text-center py-10">
-                    No tracks available for this event.
+                    No categories available for this event.
                 </p>
             )}
 
@@ -78,7 +78,7 @@ export default function TrackSelectPage() {
                                     handleSelectTrack(track.track_id)
                                 }
                             >
-                                Judge This Track
+                                Judge This Category
                             </Button>
                         </div>
                     </div>

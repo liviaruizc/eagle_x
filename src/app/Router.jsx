@@ -9,11 +9,13 @@ import CompleteProfilePage from "../pages/auth/CompleteProfilePage.jsx";
 import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage.jsx";
 import ResetPasswordPage from "../pages/auth/ResetPasswordPage.jsx";
 
+// Profile
+import ProfilePage from "../pages/profile/ProfilePage.jsx";
+
 // Judge
 import JudgePage from "../pages/judge/JudgePage.jsx";
 import TrackSelection from "../pages/judge/TrackSelectPage.jsx";
 import QueuePage from "../pages/judge/QueuePage.jsx";
-import JudgeProfilePage from "../pages/judge/JudgeProfilePage.jsx";
 import JudgeScoresPage from "../pages/judge/JudgeScoresPage.jsx";
 import JudgeSignupPage from "../pages/judge/signup/JudgeSignupPage.jsx";
 import ScorePage from "../pages/judge/score/ScorePage.jsx";
@@ -78,7 +80,11 @@ export default function AppRouter() {
                         path="/complete-profile"
                         element={<CompleteProfilePage />}
                     />
-
+                    {/* User Profile */}
+                    <Route
+                        path="/profile/userprofile"
+                        element={<ProfilePage />}
+                    />
                     <Route element={<AppLayout />}>
                         {/* Student */}
                         <Route
@@ -122,10 +128,7 @@ export default function AppRouter() {
                                 path="/score/:projectId"
                                 element={<ScorePage />}
                             />
-                            <Route
-                                path="/judge/profile"
-                                element={<JudgeProfilePage />}
-                            />
+
                             <Route
                                 path="/judge/scores"
                                 element={<JudgeScoresPage />}
