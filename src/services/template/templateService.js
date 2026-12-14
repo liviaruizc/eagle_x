@@ -9,6 +9,7 @@ export function fetchPresetTemplates() {
     const plus90 = new Date(now.getTime() + 90 * 24 * 60 * 60 * 1000);
     const TEMPLATE_PRESETS = [
         {
+            id: 9000,
             eventName: "Hackathon",
             eventDescription:
                 "Competitors submit their project's name, code repository, and a demo video.",
@@ -27,6 +28,7 @@ export function fetchPresetTemplates() {
             selectedTrackTypeIds: [],
         },
         {
+            id: 9001,
             eventName: "Cook-off",
             eventDescription:
                 "Competitors submit their entry name and table number.",

@@ -1,7 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router";
-
 import EventCreationForm from "../../components/ui/EventCreationForm.jsx";
 import EventTemplatesMenu from "../../components/ui/EventTemplatesMenu.jsx";
 import Button from "../../components/ui/Button.jsx";

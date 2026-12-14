@@ -3,6 +3,7 @@ import {
     HiHome,
     HiPlus,
     HiClipboardList,
+    HiCollection,
     HiLogout,
     HiUser,
     HiClipboardCheck,
@@ -37,6 +38,11 @@ export default function Sidebar({ isOpen, setIsOpen }) {
         ...(role === "admin"
             ? [
                   { icon: HiHome, label: "Home", path: "/admin" },
+                  {
+                      icon: HiCollection,
+                      label: "View Templates",
+                      path: "/admin/templates",
+                  },
                   {
                       icon: HiPlus,
                       label: "Create Event",

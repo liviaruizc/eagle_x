@@ -250,9 +250,7 @@ export default function JudgeProfilePage() {
                 <CardTitle>My Profile</CardTitle>
                 <CardBody>
                     <p className="mb-5 text-sm text-[#55616D]">
-                        Update your judging preferences below. These determine
-                        your default queue filters and which submissions you are
-                        matched to.
+                        Update your preferences below.
                     </p>
 
                     {/* Event selector */}
