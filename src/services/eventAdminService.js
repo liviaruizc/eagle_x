@@ -2,3 +2,4 @@
 export * from "./eventInstance/eventInstanceService.js";
 export * from "./track/trackService.js";
 export * from "./submission/submissionService.js";
+export * from "./template/templateService.js";

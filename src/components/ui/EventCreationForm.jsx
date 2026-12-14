@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useImperativeHandle } from "react";
 import Button from "./Button.jsx";
 import DateTimeField from "./DateTimeField.jsx";
 import { formatDateTimeLocal } from "../../services/eventInstance/eventInstanceUtils.js";
 
 export default function EventCreationForm({
+    ref,
     trackTypes,
     isSubmitting,
     onSubmit,
@@ -76,6 +77,12 @@ export default function EventCreationForm({
             [name]: value,
         }));
     }
+
+    function passTemplateToFormEvent(formdata) {
+        console.log("Received");
+        setFormData(formdata);
+    }
+    useImperativeHandle(ref, () => ({ passTemplateToFormEvent }));
 
     async function handleCreateTrackType(event) {
         event.preventDefault();
@@ -185,7 +192,6 @@ export default function EventCreationForm({
             <p className="text-base font-semibold text-gray-900">
                 Create Event
             </p>
-
             <input
                 type="text"
                 name="eventName"

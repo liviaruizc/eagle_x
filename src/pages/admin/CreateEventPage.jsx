@@ -1,13 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router";
 
 import EventCreationForm from "../../components/ui/EventCreationForm.jsx";
+import EventTemplatesMenu from "../../components/ui/EventTemplatesMenu.jsx";
 import Button from "../../components/ui/Button.jsx";
 import {
     createEventHierarchyFromForm,
     ensureDefaultTrackTypes,
     fetchTrackTypes,
     createTrackType,
+    fetchPresetTemplates,
 } from "../../services/eventAdminService.js";
 
 export default function CreateEventPage() {
@@ -16,7 +19,10 @@ export default function CreateEventPage() {
     const [isCreatingEvent, setIsCreatingEvent] = useState(false);
     const [createMessage, setCreateMessage] = useState("");
     const [error, setError] = useState("");
-
+    const [showModal, setShowModal] = useState(false); //Event Template Portal
+    const [presetTemplates, setPresetTemplates] = useState([]); //Presets for the template window
+    const [selectedTemplate, setTemplate] = useState([]); //Keeps track of which template the user has chosen
+    const ref = useRef(null);
     useEffect(() => {
         async function loadTrackTypes() {
             setError("");
@@ -34,6 +40,23 @@ export default function CreateEventPage() {
         loadTrackTypes();
     }, []);
 
+    //WIP, currently uses hardcoded test events
+    useEffect(() => {
+        async function loadPresetTemplates() {
+            setError("");
+
+            try {
+                //await fetchPresetTemplates();
+                const data = await fetchPresetTemplates();
+                setPresetTemplates(data);
+            } catch (templateEventError) {
+                console.error(templateEventError);
+                setError("Could not load template events from Supabase.");
+            }
+        }
+
+        loadPresetTemplates();
+    }, []);
     async function handleCreateTrackType(code, name, description) {
         /*const newTrackType = */
         await createTrackType(code, name, description);
@@ -45,6 +68,11 @@ export default function CreateEventPage() {
         // Return the newly created track type with its ID
         const createdTrackType = updatedTrackTypes.find((t) => t.code === code);
         return createdTrackType;
+    }
+
+    async function handleTemplateSelected(formdata) {
+        setTemplate(formdata);
+        ref?.current?.passTemplateToFormEvent(formdata);
     }
 
     async function handleCreateEvent(formData) {
@@ -68,7 +96,6 @@ export default function CreateEventPage() {
             setIsCreatingEvent(false);
         }
     }
-
     return (
         <div className="max-w-3xl mx-auto p-6">
             <div className="mb-6">
@@ -87,11 +114,24 @@ export default function CreateEventPage() {
             </div>
 
             <div className="rounded-2xl border border-gray-200 bg-white shadow-md p-6">
+                <Button variant="outline" onClick={() => setShowModal(true)}>
+                    Choose Event from Template
+                </Button>
+                {showModal &&
+                    createPortal(
+                        <EventTemplatesMenu
+                            presetTemplates={presetTemplates}
+                            onClose={() => setShowModal(false)}
+                            onTemplateChosen={handleTemplateSelected}
+                        />,
+                        document.body,
+                    )}
                 <EventCreationForm
                     trackTypes={trackTypes}
                     isSubmitting={isCreatingEvent}
                     onSubmit={handleCreateEvent}
                     onCreateTrackType={handleCreateTrackType}
+                    ref={ref}
                 />
 
                 {createMessage && (
