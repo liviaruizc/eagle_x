@@ -89,12 +89,12 @@ export default function EventCreationForm({
         setTrackCreationError("");
 
         if (!newTrackData.code.trim()) {
-            setTrackCreationError("Track code is required.");
+            setTrackCreationError("Category code is required.");
             return;
         }
 
         if (!newTrackData.name.trim()) {
-            setTrackCreationError("Track name is required.");
+            setTrackCreationError("Category name is required.");
             return;
         }
 
@@ -104,7 +104,7 @@ export default function EventCreationForm({
                 (t) => t.code.toUpperCase() === newTrackData.code.toUpperCase(),
             )
         ) {
-            setTrackCreationError("Track code already exists.");
+            setTrackCreationError("Category code already exists.");
             return;
         }
 
@@ -139,7 +139,7 @@ export default function EventCreationForm({
         } catch (error) {
             console.error(error);
             setTrackCreationError(
-                "Could not create track type. Please try again.",
+                "Could not create category type. Please try again.",
             );
         } finally {
             setIsCreatingTrackType(false);
@@ -344,7 +344,7 @@ export default function EventCreationForm({
             />
 
             <div className="rounded border p-3">
-                <p className="mb-2 text-sm text-gray-700">Track types</p>
+                <p className="mb-2 text-sm text-gray-700">Category types</p>
                 <div className="grid gap-2">
                     {trackTypes.map((trackType) => (
                         <label
@@ -368,7 +368,7 @@ export default function EventCreationForm({
                     ))}
                 </div>
                 <p className="mt-3 text-xs text-gray-500">
-                    Leave blank if you don&apos;t want to include any tracks
+                    Leave blank if you don&apos;t want to include any categories
                     with this event.
                 </p>
             </div>
@@ -377,14 +377,14 @@ export default function EventCreationForm({
 
             <div className="rounded border border-dashed border-blue-400 bg-blue-50 p-3">
                 <p className="mb-3 text-sm font-semibold text-gray-700">
-                    Create New Track Type
+                    Create New Category Type
                 </p>
                 <input
                     type="text"
                     name="code"
                     value={newTrackData.code}
                     onChange={handleNewTrackFieldChange}
-                    placeholder="Track code (e.g., INNOVATION)"
+                    placeholder="Category code (e.g., INNOVATION)"
                     className="mb-2 w-full rounded border p-2"
                     disabled={isCreatingTrackType}
                 />
@@ -394,7 +394,7 @@ export default function EventCreationForm({
                     name="name"
                     value={newTrackData.name}
                     onChange={handleNewTrackFieldChange}
-                    placeholder="Track name (e.g., Innovation)"
+                    placeholder="Category name (e.g., Innovation)"
                     className="mb-2 w-full rounded border p-2"
                     disabled={isCreatingTrackType}
                 />
@@ -403,7 +403,7 @@ export default function EventCreationForm({
                     name="description"
                     value={newTrackData.description}
                     onChange={handleNewTrackFieldChange}
-                    placeholder="Track description (optional)"
+                    placeholder="Category description (optional)"
                     className="mb-2 w-full rounded border p-2"
                     disabled={isCreatingTrackType}
                 />
@@ -418,7 +418,9 @@ export default function EventCreationForm({
                     }
                     onClick={handleCreateTrackType}
                 >
-                    {isCreatingTrackType ? "Creating..." : "Create Track Type"}
+                    {isCreatingTrackType
+                        ? "Creating..."
+                        : "Create Category Type"}
                 </Button>
 
                 {trackCreationError && (

@@ -1,4 +1,4 @@
-function mapById(rows, key) {
+export function mapById(rows, key) {
     return new Map((rows ?? []).map((row) => [row[key], row]));
 }
 

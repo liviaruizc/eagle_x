@@ -1,9 +1,8 @@
 import { /*useEffect,*/ useState } from "react";
 import { useNavigate } from "react-router";
 import Button from "../../components/ui/Button.jsx";
-//import EventInstanceCard from "../../components/ui/EventInstanceCard.jsx";
+import EventInstanceCard from "../../components/ui/EventInstanceCard.jsx";
 import { fetchPresetTemplates } from "../../services/eventAdminService.js";
-import { Card, CardBody, CardTitle } from "../../components/ui/Card.jsx";
 
 export default function TemplatesPage() {
     const navigate = useNavigate();
@@ -47,26 +46,7 @@ export default function TemplatesPage() {
 
             <ul className="grid gap-8 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
                 {events.map((evt) => (
-                    <Card key={evt.eventName}>
-                        <CardTitle>{evt.eventName}</CardTitle>
-                        <CardBody>{evt.eventDescription}</CardBody>
-                    </Card>
-                    /*/<EventInstanceCard
-                        key={evt.id}
-                        event={evt}
-                        onClick={() => navigate(`/admin/events/${evt.id}`)}
-                        action={
-                            <Button
-                                variant="primary"
-                                onClick={() =>
-                                    navigate(`/admin/events/${evt.id}`)
-                                }
-                            >
-                                Manage
-                            </Button>
-                        }
-                    />
-                    /*/
+                    <EventInstanceCard key={evt.id} event={evt} />
                 ))}
             </ul>
         </div>

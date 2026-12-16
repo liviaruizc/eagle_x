@@ -1,6 +1,11 @@
 import { formatDateTimeLocal } from "../../services/eventInstance/eventInstanceUtils.js";
-
-export function fetchPresetTemplates() {
+import {
+    fetchEventByIds,
+    fetchEventInstanceRows,
+} from "../../services/eventInstance/eventInstanceApi.js";
+import { mapById } from "../../services/eventInstance/eventInstanceMappers.js";
+const presetIds = [15]; // 15: Hackathon
+export function fetchPresetTemplatesOld() {
     const fiveMinutes = 5 * 60 * 1000;
     const now = new Date(
         Math.round(new Date().getTime() / fiveMinutes) * fiveMinutes,
@@ -48,4 +53,22 @@ export function fetchPresetTemplates() {
         },
     ];
     return TEMPLATE_PRESETS;
+}
+
+export async function fetchPresetTemplates() {
+    const events = await fetchEventByIds(presetIds);
+    return mapEventSummaries(events);
+}
+
+export function mapEventSummaries(events) {
+    const eventById = mapById(events, "event_id");
+
+    return (events ?? []).map((event) => {
+        const eventInfo = eventById.get(event.event_id);
+        return {
+            id: eventInfo.event_id,
+            name: eventInfo.name,
+            description: eventInfo?.description ?? "",
+        };
+    });
 }

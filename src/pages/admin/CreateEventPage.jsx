@@ -9,7 +9,7 @@ import {
     ensureDefaultTrackTypes,
     fetchTrackTypes,
     createTrackType,
-    fetchPresetTemplates,
+    fetchPresetTemplatesOld,
 } from "../../services/eventAdminService.js";
 
 export default function CreateEventPage() {
@@ -46,7 +46,7 @@ export default function CreateEventPage() {
 
             try {
                 //await fetchPresetTemplates();
-                const data = await fetchPresetTemplates();
+                const data = await fetchPresetTemplatesOld();
                 setPresetTemplates(data);
             } catch (templateEventError) {
                 console.error(templateEventError);
