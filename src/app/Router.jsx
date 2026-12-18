@@ -22,6 +22,7 @@ import ScorePage from "../pages/judge/score/ScorePage.jsx";
 
 // Admin
 import AdminPage from "../pages/admin/AdminPage.jsx";
+import ArchivedEventsPage from "../pages/admin/ArchivedEventsPage.jsx";
 import AdminJudgesPage from "../pages/admin/AdminJudgesPage.jsx";
 import AdminProjectsPage from "../pages/admin/AdminProjectsPage.jsx";
 import CreateEventPage from "../pages/admin/CreateEventPage.jsx";
@@ -138,6 +139,10 @@ export default function AppRouter() {
                         {/* Admin */}
                         <Route element={<RoleRoute allowedRoles={["admin"]} />}>
                             <Route path="/admin" element={<AdminPage />} />
+                            <Route
+                                path="/admin/archived"
+                                element={<ArchivedEventsPage />}
+                            />
                             <Route
                                 path="/admin/create-event"
                                 element={<CreateEventPage />}

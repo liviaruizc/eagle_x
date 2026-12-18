@@ -11,7 +11,8 @@ export async function fetchEventInstancesForStatusSync() {
         .from("event_instance")
         .select(
             "event_instance_id, status, start_at, end_at, pre_scoring_start_at, pre_scoring_end_at",
-        );
+        )
+        .is("removed_at", null);
 
     if (error) throw error;
     return data ?? [];
