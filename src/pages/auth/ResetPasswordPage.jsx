@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { supabase } from "../../lib/supabaseClient.js";
 import Button from "../../components/ui/Button.jsx";
-import FGCUlogo from "../../assets/FGCU logo.jpg";
+import BrandLogo from "../../components/layout/Logo.jsx";
 
 export default function ResetPasswordPage() {
     const navigate = useNavigate();
@@ -65,8 +65,8 @@ export default function ResetPasswordPage() {
             <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-md space-y-6">
                 <div className="w-full bg-white rounded-xl shadow-sm p-4 flex justify-center items-center">
                     <img
-                        src={FGCUlogo}
-                        alt="FGCU Logo"
+                        src={BrandLogo}
+                        alt="Event brand placeholder"
                         className="w-full h-auto object-contain"
                     />
                 </div>

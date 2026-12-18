@@ -36,7 +36,7 @@ export default function JudgeScoresPage() {
                         sheet.submission?.track?.event_instance?.name ??
                         "Unknown Event";
                     const trackName =
-                        sheet.submission?.track?.name ?? "Unknown Track";
+                        sheet.submission?.track?.name ?? "Unknown Category";
 
                     if (!byEvent.has(eventInstanceId)) {
                         byEvent.set(eventInstanceId, {

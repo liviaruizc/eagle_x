@@ -27,7 +27,7 @@ export default function CreateEventPage() {
                 setTrackTypes(data);
             } catch (trackTypeError) {
                 console.error(trackTypeError);
-                setError("Could not load track types from Supabase.");
+                setError("Could not load category types from Supabase.");
             }
         }
 
@@ -55,14 +55,12 @@ export default function CreateEventPage() {
         try {
             const result = await createEventHierarchyFromForm(formData);
             setCreateMessage(
-                `Created event instance ${result.eventInstanceId} with ${result.tracksCreated} tracks.`,
+                `Created event instance ${result.eventInstanceId} with ${result.tracksCreated} categories.`,
             );
             return true;
         } catch (createError) {
             console.error(createError);
-            setError(
-                "Could not create event. Check Supabase permissions and try again.",
-            );
+            setError(createError.message || "Could not create event.");
             return false;
         } finally {
             setIsCreatingEvent(false);
@@ -73,7 +71,7 @@ export default function CreateEventPage() {
         <div className="max-w-3xl mx-auto p-6">
             <div className="mb-6">
                 <Button variant="outline" onClick={() => navigate("/admin")}>
-                    ← Back to Admin
+                    ← Back to Events
                 </Button>
             </div>
 

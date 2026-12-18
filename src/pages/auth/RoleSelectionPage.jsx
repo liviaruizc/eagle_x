@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router";
 import Button from "../../components/ui/Button.jsx";
 import { setAuthIntent } from "../../services/loginAuth/authIntent.js";
-import FGCUlogo from "../../assets/FGCU logo.jpg";
+import BrandLogo from "../../components/layout/Logo.jsx";
 
 export default function RoleSelectionPage() {
     const navigate = useNavigate();
@@ -17,8 +17,8 @@ export default function RoleSelectionPage() {
                 {/* Logo (same style as sidebar) */}
                 <div className="w-full bg-white rounded-xl shadow-sm p-4 flex justify-center items-center">
                     <img
-                        src={FGCUlogo}
-                        alt="FGCU Logo"
+                        src={BrandLogo}
+                        alt="Event brand placeholder"
                         className="w-full h-auto object-contain"
                     />
                 </div>
@@ -34,7 +34,7 @@ export default function RoleSelectionPage() {
                         className="w-full"
                         onClick={() => handleRoleSelect("student")}
                     >
-                        Login as Student
+                        Continue as Student
                     </Button>
 
                     <Button
@@ -42,7 +42,7 @@ export default function RoleSelectionPage() {
                         className="w-full"
                         onClick={() => handleRoleSelect("judge")}
                     >
-                        Login as Judge
+                        Continue as Judge
                     </Button>
 
                     <Button
@@ -50,9 +50,13 @@ export default function RoleSelectionPage() {
                         className="w-full"
                         onClick={() => handleRoleSelect("admin")}
                     >
-                        Login as Admin
+                        Continue as Admin
                     </Button>
                 </div>
+                <p className="text-xs text-[#55616D]">
+                    Organizer-specific access is coming soon. Admin accounts
+                    currently manage all events.
+                </p>
             </div>
         </div>
     );

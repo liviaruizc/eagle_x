@@ -92,23 +92,17 @@ export async function findOrCreateOptionalPersonIdByEmail(email) {
 }
 
 async function resolveStudentEventRoleId() {
-    try {
-        const roleId = await findEventRoleIdByCode("STUDENT");
-        if (roleId) return roleId;
-    } catch {
-        // Intentionally ignore and continue with fallback query.
-    }
+    const participantRoleId =
+        (await findEventRoleIdByCode("STUDENT")) ??
+        (await findEventRoleIdByNameLike("student"));
 
-    try {
-        const roleId = await findEventRoleIdByNameLike("student");
-        if (roleId) return roleId;
-    } catch {
-        // Intentionally ignore and fail with explicit message below.
-    }
-
-    throw new Error(
+    if (!participantRoleId) {
+        throw new Error(
         "No STUDENT role found in event_role. Add a STUDENT role first.",
-    );
+        );
+    }
+
+    return participantRoleId;
 }
 
 export async function ensureStudentRoleForPersonInEvent({ trackId, personId }) {

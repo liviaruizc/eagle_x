@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from "react-router";
 import Button from "../../components/ui/Button.jsx";
 import { signInWithPassword } from "../../services/loginAuth/authService.js";
 import { fetchPersonByEmail } from "../../services/loginAuth/authApi.js";
-import FGCUlogo from "../../assets/FGCU logo.jpg";
+import BrandLogo from "../../components/layout/Logo.jsx";
 
 export default function LoginPasswordPage() {
     const navigate = useNavigate();
@@ -70,7 +70,7 @@ export default function LoginPasswordPage() {
             navigate(nextPath, { replace: true });
         } catch (err) {
             console.error(err);
-            setError("Invalid email or password.");
+            setError(err.message || "Invalid email or password.");
         } finally {
             setLoading(false);
         }
@@ -82,8 +82,8 @@ export default function LoginPasswordPage() {
                 {/* Logo */}
                 <div className="w-full bg-white rounded-xl shadow-sm p-4 flex justify-center items-center">
                     <img
-                        src={FGCUlogo}
-                        alt="FGCU Logo"
+                        src={BrandLogo}
+                        alt="Event brand placeholder"
                         className="w-full h-auto object-contain"
                     />
                 </div>

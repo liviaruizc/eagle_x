@@ -1,3 +1,5 @@
+import BrandLogo from "../layout/Logo.jsx";
+
 export default function EventInstanceCard({ event, onClick, action }) {
     return (
         <li
@@ -5,11 +7,15 @@ export default function EventInstanceCard({ event, onClick, action }) {
             className="cursor-pointer bg-[#FFFFFF] border border-[#00794C] rounded-2xl shadow-md hover:shadow-xl transition flex flex-col justify-between p-10 min-h-[260px]"
         >
             <div className="flex flex-col gap-3 grow">
+                <img
+                    src={BrandLogo}
+                    alt="Generic event brand placeholder"
+                    className="mb-1 h-12 max-w-48 object-contain object-left"
+                />
                 {/* Title */}
                 <h2 className="text-2xl md:text-3xl font-bold text-[#004785] leading-tight">
                     {event.name}
                 </h2>
-
                 {event.action_needed && (
                     <p className="inline-flex w-fit rounded bg-[#CCAB00]/15 px-2 py-1 text-xs font-semibold text-[#8A7400]">
                         Action Needed

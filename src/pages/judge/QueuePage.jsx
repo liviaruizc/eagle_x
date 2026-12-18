@@ -39,7 +39,7 @@ export default function QueuePage() {
 
     const [error, setError] = useState("");
     const [isLoading, setIsLoading] = useState(true);
-    const [/*judgePersonId,*/ setJudgePersonId] = useState("");
+    const [judgePersonId, setJudgePersonId] = useState("");
     const hasInitializedFiltersRef = useRef(false);
     const isFetchingRef = useRef(false);
     const deferredSearchTerm = useDeferredValue(searchTerm);
@@ -151,7 +151,8 @@ export default function QueuePage() {
     }, [
         allSubmissions,
         selectedFiltersByFacetId,
-        deferredSearchTerm /*, judgePersonId,*/,
+        deferredSearchTerm,
+        /*judgePersonId,*/
     ]);
 
     useEffect(() => {
@@ -165,7 +166,9 @@ export default function QueuePage() {
             }
 
             if (!trackId) {
-                setError("No track selected. Please choose a track to judge.");
+                setError(
+                    "No category selected. Please choose a category to judge.",
+                );
                 setIsLoading(false);
                 isFetchingRef.current = false;
                 return;
@@ -174,12 +177,13 @@ export default function QueuePage() {
             try {
                 // const judgeSession = supabase.auth.getSession();
                 // alert(`Loaded judge session: ${JSON.stringify(judgeSession)}`);
-                const judgePersonId = sessionStorage.getItem("auth_person_id");
+                const judgePersonIdRequest =
+                    sessionStorage.getItem("auth_person_id");
                 const eventInstanceId = sessionStorage.getItem(
                     "judge_event_instance_id",
                 );
 
-                if (!judgePersonId || !eventInstanceId) {
+                if (!judgePersonIdRequest || !eventInstanceId) {
                     setError(
                         "No active judge profile found. Please sign up first.",
                     );
@@ -187,7 +191,7 @@ export default function QueuePage() {
                     return;
                 }
 
-                setJudgePersonId(judgePersonId);
+                setJudgePersonId(judgePersonIdRequest);
                 sessionStorage.setItem("judge_track_id", trackId);
 
                 const queueData = await fetchQueueSubmissionsForJudge({
@@ -237,7 +241,7 @@ export default function QueuePage() {
         return () => {
             window.clearInterval(refreshId);
         };
-    }, [setJudgePersonId, trackId]);
+    }, [judgePersonId, trackId]);
 
     function persistFilters(filters) {
         sessionStorage.setItem(
@@ -323,7 +327,7 @@ export default function QueuePage() {
                     type="search"
                     value={searchTerm}
                     onChange={(event) => setSearchTerm(event.target.value)}
-                    placeholder="Search title, track, table, session, facet..."
+                    placeholder="Search title, category, table, session, facet..."
                     className="w-full rounded-2xl border border-gray-300 bg-white px-4 py-3 text-sm text-[#55616D] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#00794C]/50"
                 />
             </div>
@@ -427,7 +431,7 @@ export default function QueuePage() {
                                     {submission.title}
                                 </p>
                                 <p className="text-xs text-[#55616D]">
-                                    Track: {submission.trackName}
+                                    Category: {submission.trackName}
                                 </p>
                                 <p className="text-xs text-[#55616D]">
                                     Scores received:{" "}

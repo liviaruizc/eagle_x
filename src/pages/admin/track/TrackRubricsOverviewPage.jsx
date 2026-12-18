@@ -38,7 +38,7 @@ export default function TrackRubricsOverviewPage() {
                 setRubrics(data);
             } catch (error) {
                 console.error(error);
-                setRubricsError("Could not load rubrics for this track.");
+                setRubricsError("Could not load rubrics for this category.");
             } finally {
                 setIsLoadingRubrics(false);
             }
@@ -72,7 +72,7 @@ export default function TrackRubricsOverviewPage() {
             <div className="mb-6">
                 <h1 className="text-3xl font-bold text-[#004785]">Rubrics</h1>
                 <p className="text-[#55616D] mt-1 text-sm">
-                    Track: <span className="font-semibold">{trackName}</span>
+                    Category: <span className="font-semibold">{trackName}</span>
                 </p>
             </div>
 
@@ -86,7 +86,7 @@ export default function TrackRubricsOverviewPage() {
             )}
             {!isLoadingRubrics && !rubricsError && !rubrics.length && (
                 <p className="text-[#55616D] text-center py-10">
-                    No rubrics linked to this track yet.
+                    No rubrics linked to this category yet.
                 </p>
             )}
 

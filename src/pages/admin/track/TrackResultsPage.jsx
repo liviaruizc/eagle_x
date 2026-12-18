@@ -83,7 +83,7 @@ export default function TrackResultsPage() {
                 setTotalScoredSubmissions(report.totalScoredSubmissions ?? 0);
             } catch (loadError) {
                 console.error(loadError);
-                setError("Could not load track results.");
+                setError("Could not load category results.");
             } finally {
                 setIsLoading(false);
             }
@@ -180,7 +180,7 @@ export default function TrackResultsPage() {
             <div className="mb-6">
                 <h1 className="text-3xl font-bold text-[#004785]">Results</h1>
                 <p className="text-[#55616D] mt-1 text-sm">
-                    Track: <span className="font-semibold">{trackName}</span>
+                    Category: <span className="font-semibold">{trackName}</span>
                 </p>
             </div>
 
@@ -193,7 +193,7 @@ export default function TrackResultsPage() {
 
             {!isLoading && !error && totalSubmissions === 0 && (
                 <p className="text-[#55616D] text-center py-10">
-                    No submissions found for this track.
+                    No submissions found for this category.
                 </p>
             )}
 
@@ -240,7 +240,7 @@ export default function TrackResultsPage() {
                         </div>
                         {!filterFacets.length && (
                             <p className="text-sm text-[#55616D]">
-                                No facet filters available for this track.
+                                No facet filters available for this category.
                             </p>
                         )}
                         {!!filterFacets.length && (
@@ -358,7 +358,7 @@ export default function TrackResultsPage() {
                                                 <td className="px-3 py-2 font-bold text-[#004785]">
                                                     {row.rank ?? "-"}
                                                 </td>
-                                                <td className="px-3 py-2 text-[#55616D]">
+                                                <td className="px-3 py-2 text-[#55616D] underline hover:text-[#5C8CBD]">
                                                     {row.title}
                                                 </td>
                                                 <td className="px-3 py-2 text-[#55616D]">
@@ -492,7 +492,7 @@ export default function TrackResultsPage() {
                                                         <td className="px-3 py-2 font-bold text-[#004785]">
                                                             {row.rank ?? "-"}
                                                         </td>
-                                                        <td className="px-3 py-2 text-[#55616D]">
+                                                        <td className="px-3 py-2 text-[#55616D] underline hover:text-[#5C8CBD]">
                                                             {row.title}
                                                         </td>
                                                         <td className="px-3 py-2 text-[#55616D]">
@@ -622,7 +622,7 @@ export default function TrackResultsPage() {
                                                 <td className="px-3 py-2 font-bold text-[#004785]">
                                                     {row.rank ?? "-"}
                                                 </td>
-                                                <td className="px-3 py-2 text-[#55616D]">
+                                                <td className="px-3 py-2 text-[#55616D] underline hover:text-[#5C8CBD]">
                                                     {row.title}
                                                 </td>
                                                 <td className="px-3 py-2 text-[#55616D]">

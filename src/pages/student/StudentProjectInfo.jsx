@@ -84,7 +84,7 @@ export default function StudentProjectDetails() {
                 <div className="grid md:grid-cols-2 gap-4 text-sm text-[#55616D]">
                     <div>
                         <span className="font-semibold text-[#004785]">
-                            Track:
+                            Category:
                         </span>
                         <p>{submission.track || "N/A"}</p>
                     </div>

@@ -69,7 +69,7 @@ export default function TrackRubricEditPage() {
                     Edit Rubric
                 </h1>
                 <p className="text-[#55616D] mt-1 text-sm">
-                    Track: <span className="font-semibold">{trackName}</span>
+                    Category: <span className="font-semibold">{trackName}</span>
                 </p>
             </div>
 
@@ -81,7 +81,7 @@ export default function TrackRubricEditPage() {
             {error && <p className="text-sm text-red-600 mb-4">{error}</p>}
             {!isLoading && !error && !rubric && (
                 <p className="text-sm text-red-600">
-                    Rubric not found for this track.
+                    Rubric not found for this category.
                 </p>
             )}
 
