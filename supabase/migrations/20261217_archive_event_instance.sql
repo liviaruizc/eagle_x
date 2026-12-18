@@ -4,6 +4,7 @@
 -- Safe to re-run: the column add is guarded.
 -- ============================================================
 
+BEGIN;
 
 -- ============================================================
 -- SECTION 1: ARCHIVED_AT COLUMN
@@ -17,3 +18,5 @@
 -- ============================================================
 
 ALTER TABLE public.event_instance ADD COLUMN IF NOT EXISTS archived_at timestamptz;
+
+COMMIT;

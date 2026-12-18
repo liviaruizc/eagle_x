@@ -6,6 +6,7 @@
 -- Requires public.is_admin() from 20260408_rls_policies.sql.
 -- ============================================================
 
+BEGIN;
 
 -- ============================================================
 -- SECTION 1: REMOVED_AT COLUMN
@@ -88,3 +89,5 @@ $$;
 REVOKE ALL ON FUNCTION public.delete_event_instance(bigint, text) FROM PUBLIC;
 REVOKE ALL ON FUNCTION public.delete_event_instance(bigint, text) FROM anon;
 GRANT EXECUTE ON FUNCTION public.delete_event_instance(bigint, text) TO authenticated;
+
+COMMIT;
