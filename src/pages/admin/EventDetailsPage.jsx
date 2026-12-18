@@ -155,7 +155,7 @@ export default function EventDetailsPage() {
         <div className="max-w-4xl mx-auto p-6">
             <div className="mb-6">
                 <Button variant="outline" onClick={() => navigate("/admin")}>
-                    ← Back to Admin
+                    ← Back to Events
                 </Button>
             </div>
 
@@ -173,10 +173,13 @@ export default function EventDetailsPage() {
                         <div className="flex items-start justify-between gap-4 mb-4">
                             <div>
                                 <h1 className="text-3xl font-bold text-[#004785]">
-                                    {eventDetails.name}
+                                    {eventDetails.event.name}
                                 </h1>
                                 <p className="text-sm text-[#55616D] mt-1">
-                                    {eventDetails.event.name}
+                                    {eventDetails.name}
+                                </p>
+                                <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                                    Rubric-based showcase
                                 </p>
                             </div>
                             <span className="shrink-0 rounded-full bg-[#004785]/10 px-3 py-1 text-xs font-semibold text-[#004785]">
@@ -415,7 +418,8 @@ export default function EventDetailsPage() {
                         </h2>
                         <p className="text-xs text-[#55616D] mb-4">
                             Judges are managed at the event level, not by
-                            category.
+                            category. Voting events, participant-created
+                            entries, and event-specific logos are coming soon.
                         </p>
                         <div className="flex flex-wrap gap-2">
                             <Button
@@ -580,26 +584,27 @@ export default function EventDetailsPage() {
                         </ul>
                     </div>
 
-                    {/* Danger Zone */}
-                    <div className="rounded-2xl border border-red-200 bg-white shadow-md p-6">
-                        <h2 className="text-lg font-bold text-red-600 mb-1">
-                            Danger Zone
-                        </h2>
-                        <p className="text-xs text-[#55616D] mb-4">
-                            Permanently delete this event and all of its
-                            categories, submissions, scores, and judge
-                            assignments.
-                        </p>
-                        <Button
-                            variant="danger"
-                            onClick={() => {
-                                setDeleteError("");
-                                setIsDeleteDialogOpen(true);
-                            }}
-                        >
-                            Delete Event
-                        </Button>
-                    </div>
+                    {sessionStorage.getItem("auth_role") === "admin" && (
+                        <div className="rounded-2xl border border-red-200 bg-white p-6 shadow-md">
+                            <h2 className="mb-1 text-lg font-bold text-red-600">
+                                Danger Zone
+                            </h2>
+                            <p className="mb-4 text-xs text-[#55616D]">
+                                Permanently delete this event and all of its
+                                categories, submissions, scores, and judge
+                                assignments.
+                            </p>
+                            <Button
+                                variant="danger"
+                                onClick={() => {
+                                    setDeleteError("");
+                                    setIsDeleteDialogOpen(true);
+                                }}
+                            >
+                                Delete Event
+                            </Button>
+                        </div>
+                    )}
                 </div>
             )}
 

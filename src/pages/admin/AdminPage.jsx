@@ -1,4 +1,4 @@
-import { /*useEffect,*/ useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import Button from "../../components/ui/Button.jsx";
 import EventInstanceCard from "../../components/ui/EventInstanceCard.jsx";
@@ -9,20 +9,20 @@ export default function AdminPage() {
     const [events, setEvents] = useState([]);
     const [eventsError, setEventsError] = useState("");
 
-    async function loadEvents() {
-        //setEventsError("");
-        try {
-            const data = await fetchEventInstances();
-            setEvents(data);
-        } catch (error) {
-            console.error(error);
-            setEventsError("Could not load events from Supabase.");
-        }
-    }
+    useEffect(() => {
+        const loadEvents = async () => {
+            setEventsError("");
+            try {
+                const data = await fetchEventInstances();
+                setEvents(data);
+            } catch (error) {
+                console.error(error);
+                setEventsError("Could not load events from Supabase.");
+            }
+        };
 
-    //useEffect(() => {
-    loadEvents();
-    //}, []);
+        loadEvents();
+    }, []);
 
     return (
         <div className="max-w-6xl mx-auto p-6">

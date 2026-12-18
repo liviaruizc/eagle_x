@@ -10,7 +10,10 @@ export function mapEventInstanceSummaries(instances, events) {
 
         return {
             id: instance.event_instance_id,
+            event_instance_id: instance.event_instance_id,
             name: instance.name,
+            start_at: instance.start_at,
+            end_at: instance.end_at,
             date: instance.start_at,
             description: event?.description ?? "",
             umbrellaName: event?.name ?? "",

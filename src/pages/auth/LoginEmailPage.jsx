@@ -6,7 +6,7 @@ import {
     fetchPersonByEmail,
     fetchPersonRoles,
 } from "../../services/loginAuth/authApi.js";
-import FGCUlogo from "../../components/layout/Logo.jsx";
+import BrandLogo from "../../components/layout/Logo.jsx";
 
 export default function LoginEmailPage() {
     const navigate = useNavigate();
@@ -67,8 +67,8 @@ export default function LoginEmailPage() {
                 {/* Logo */}
                 <div className="w-full bg-white rounded-xl shadow-sm p-4 flex justify-center items-center">
                     <img
-                        src={FGCUlogo}
-                        alt="FGCU Logo"
+                        src={BrandLogo}
+                        alt="Event brand placeholder"
                         className="w-full h-auto object-contain"
                     />
                 </div>

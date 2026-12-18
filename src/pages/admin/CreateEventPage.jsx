@@ -60,9 +60,7 @@ export default function CreateEventPage() {
             return true;
         } catch (createError) {
             console.error(createError);
-            setError(
-                "Could not create event. Check Supabase permissions and try again.",
-            );
+            setError(createError.message || "Could not create event.");
             return false;
         } finally {
             setIsCreatingEvent(false);
@@ -73,7 +71,7 @@ export default function CreateEventPage() {
         <div className="max-w-3xl mx-auto p-6">
             <div className="mb-6">
                 <Button variant="outline" onClick={() => navigate("/admin")}>
-                    ← Back to Admin
+                    ← Back to Events
                 </Button>
             </div>
 

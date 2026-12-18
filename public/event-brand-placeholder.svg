@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-labelledby="title">
+  <title id="title">Event brand placeholder</title>
+  <rect width="640" height="160" rx="20" fill="#f3f4f6"/>
+  <path d="M56 42h56v76H56z" fill="#9ca3af"/>
+  <path d="M70 56h28v48H70z" fill="#f3f4f6"/>
+  <text x="144" y="78" fill="#374151" font-family="Arial, sans-serif" font-size="28" font-weight="700">YOUR EVENT BRAND</text>
+  <text x="144" y="110" fill="#6b7280" font-family="Arial, sans-serif" font-size="17">Upload an event logo in event settings</text>
+</svg>

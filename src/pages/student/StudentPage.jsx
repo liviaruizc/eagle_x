@@ -60,7 +60,7 @@ export default function StudentDashboard() {
             {error && <p className="text-[#CCAB00] text-center">{error}</p>}
             {!loading && !events.length && (
                 <p className="text-[#55616D] text-center py-10">
-                    You have no projects linked to any events.
+                    No events are assigned to this account.
                 </p>
             )}
 

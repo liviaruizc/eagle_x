@@ -26,7 +26,7 @@ export async function fetchEventByIds(eventIds) {
 
     const { data, error } = await supabase
         .from("event")
-        .select("event_id, name, description")
+        .select(EVENT_DETAIL_SELECT)
         .in("event_id", eventIds);
 
     if (error) throw error;

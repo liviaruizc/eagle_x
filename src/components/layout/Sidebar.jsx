@@ -7,7 +7,7 @@ import {
     HiUser,
     HiClipboardCheck,
 } from "react-icons/hi";
-import FGCUlogo from "./Logo.jsx";
+import BrandLogo from "./Logo.jsx";
 
 export default function Sidebar({ isOpen, setIsOpen }) {
     const navigate = useNavigate();
@@ -91,8 +91,8 @@ export default function Sidebar({ isOpen, setIsOpen }) {
                     <div className="flex justify-between items-center mb-6">
                         <div className="w-full bg-white rounded-xl shadow-sm p-3 flex justify-center items-center">
                             <img
-                                src={FGCUlogo}
-                                alt="FGCU Logo"
+                                src={BrandLogo}
+                                alt="Event brand placeholder"
                                 className="w-full h-auto object-contain"
                             />
                         </div>

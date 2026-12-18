@@ -1,2 +1,1 @@
-import FGCUlogo from "../../assets/logo-request_logo-horizontal.svg";
-export default FGCUlogo;
+export default "/event-brand-placeholder.svg";
