@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444.0 444.0" width="444.0" height="444.0" role="img" aria-label="judgeit.live">
+<title>judgeit.live</title>
+<rect width="444.0" height="444.0" rx="97.7" fill="#0B1F3A"/>
+<g id="icon-check-navy-it">
+<path fill="#FFFFFF" d="M162.06 375.62l0-108.38l37.99 0l0 108.38l-37.99 0zM268.04 377.41c-13.86 0-24.66-3.43-32.39-10.29c-7.73-6.87-11.6-17.23-11.6-31.1l0-92.97l37.99 0l0 92.57c0 3.87 1.07 6.9 3.2 9.1c2.13 2.2 4.87 3.3 8.2 3.3c4.53 0 8.4-1.13 11.6-3.4l9.39 26.6c-3.2 2.13-7.13 3.7-11.79 4.7c-4.67 1-9.53 1.49-14.6 1.49zM208.25 295.43l0-28.19l78.59 0l0 28.19l-78.59 0z"/>
+</g>
+<g id="icon-check-navy-checkmark">
+<path fill="none" stroke="#22B14C" stroke-width="34.992" stroke-linecap="round" stroke-linejoin="round" d="M147.07 203.75l33.99 34l115.77-153.67"/>
+</g>
+</svg>

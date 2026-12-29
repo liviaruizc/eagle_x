@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router";
 import Button from "../../components/ui/Button.jsx";
 import { setAuthIntent } from "../../services/loginAuth/authIntent.js";
-import BrandLogo from "../../components/layout/Logo.jsx";
+const BrandLogo = "/check-wordmark-tagline.svg";
 
 export default function RoleSelectionPage() {
     const navigate = useNavigate();
@@ -18,7 +18,7 @@ export default function RoleSelectionPage() {
                 <div className="w-full bg-white rounded-xl shadow-sm p-4 flex justify-center items-center">
                     <img
                         src={BrandLogo}
-                        alt="Event brand placeholder"
+                        alt="judgeit.live"
                         className="w-full h-auto object-contain"
                     />
                 </div>

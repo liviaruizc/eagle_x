@@ -1,1 +1,1 @@
-export default "/event-brand-placeholder.svg";
+export default "/check-wordmark.svg";

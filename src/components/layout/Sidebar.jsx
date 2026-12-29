@@ -95,10 +95,10 @@ export default function Sidebar({ isOpen, setIsOpen }) {
                 <div className="flex flex-col flex-1 shadow-inner mb-6">
                     {/* Logo */}
                     <div className="flex justify-between items-center mb-6">
-                        <div className="w-full bg-white rounded-xl shadow-sm p-3 flex justify-center items-center">
+                        <div className="w-full bg-white rounded-xl shadow-sm px-3 pt-5 pb-3 flex justify-center items-center">
                             <img
                                 src={BrandLogo}
-                                alt="Event brand placeholder"
+                                alt="judgeit.live"
                                 className="w-full h-auto object-contain"
                             />
                         </div>
