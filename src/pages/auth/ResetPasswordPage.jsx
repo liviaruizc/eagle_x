@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { supabase } from "../../lib/supabaseClient.js";
 import Button from "../../components/ui/Button.jsx";
-import BrandLogo from "../../components/layout/Logo.jsx";
+const BrandLogo = "/check-wordmark-tagline.svg";
 
 export default function ResetPasswordPage() {
     const navigate = useNavigate();
@@ -66,7 +66,7 @@ export default function ResetPasswordPage() {
                 <div className="w-full bg-white rounded-xl shadow-sm p-4 flex justify-center items-center">
                     <img
                         src={BrandLogo}
-                        alt="Event brand placeholder"
+                        alt="judgeit.live"
                         className="w-full h-auto object-contain"
                     />
                 </div>

@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from "react-router";
 import Button from "../../components/ui/Button.jsx";
 import { signInWithPassword } from "../../services/loginAuth/authService.js";
 import { fetchPersonByEmail } from "../../services/loginAuth/authApi.js";
-import BrandLogo from "../../components/layout/Logo.jsx";
+const BrandLogo = "/check-wordmark-tagline.svg";
 
 export default function LoginPasswordPage() {
     const navigate = useNavigate();
@@ -83,7 +83,7 @@ export default function LoginPasswordPage() {
                 <div className="w-full bg-white rounded-xl shadow-sm p-4 flex justify-center items-center">
                     <img
                         src={BrandLogo}
-                        alt="Event brand placeholder"
+                        alt="judgeit.live"
                         className="w-full h-auto object-contain"
                     />
                 </div>
