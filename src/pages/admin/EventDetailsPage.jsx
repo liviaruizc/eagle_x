@@ -8,6 +8,7 @@ import DeleteEventDialog from "../../components/ui/DeleteEventDialog.jsx";
 import {
     deleteEventInstance,
     fetchEventInstanceDetails,
+    setEventInstanceArchived,
     updateEventInstanceSchedule,
 } from "../../services/eventAdminService.js";
 import { formatDateTimeLocal } from "../../services/eventInstance/eventInstanceUtils.js";
@@ -31,6 +32,8 @@ export default function EventDetailsPage() {
     const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
     const [isDeletingInstance, setIsDeletingInstance] = useState(false);
     const [deleteError, setDeleteError] = useState("");
+    const [isArchiving, setIsArchiving] = useState(false);
+    const [archiveError, setArchiveError] = useState("");
     const [editForm, setEditForm] = useState({
         instanceName: "",
         startAt: "",
@@ -133,6 +136,30 @@ export default function EventDetailsPage() {
             setEditError("Could not save event schedule.");
         } finally {
             setIsSavingInstance(false);
+        }
+    }
+
+    async function handleArchiveToggle() {
+        const isArchived = Boolean(eventDetails.archivedAt);
+        const confirmed = window.confirm(
+            isArchived
+                ? "Unarchive this event?"
+                : "Archive this event? It will be hidden from the main event list.",
+        );
+        if (!confirmed) return;
+
+        setArchiveError("");
+        setIsArchiving(true);
+
+        try {
+            await setEventInstanceArchived(eventInstanceId, !isArchived);
+            const refreshed = await fetchEventInstanceDetails(eventInstanceId);
+            setEventDetails(refreshed);
+        } catch (archiveErr) {
+            console.error(archiveErr);
+            setArchiveError("Could not update archive status.");
+        } finally {
+            setIsArchiving(false);
         }
     }
 
@@ -249,7 +276,21 @@ export default function EventDetailsPage() {
                             >
                                 {isEditingInstance ? "Cancel" : "Edit Event"}
                             </Button>
+                            <Button
+                                variant="outline"
+                                disabled={isArchiving}
+                                onClick={handleArchiveToggle}
+                            >
+                                {eventDetails.archivedAt
+                                    ? "Unarchive"
+                                    : "Archive"}
+                            </Button>
                         </div>
+                        {archiveError && (
+                            <p className="mt-2 text-sm text-red-600">
+                                {archiveError}
+                            </p>
+                        )}
 
                         {isEditingInstance && (
                             <form

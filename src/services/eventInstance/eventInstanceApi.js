@@ -4,7 +4,7 @@ const EVENT_INSTANCE_LIST_SELECT =
     "event_instance_id, event_id, name, start_at, end_at, pre_scoring_start_at, pre_scoring_end_at, location, status";
 
 const EVENT_INSTANCE_DETAIL_SELECT =
-    "event_instance_id, event_id, name, start_at, end_at, pre_scoring_start_at, pre_scoring_end_at, location, status, timezone";
+    "event_instance_id, event_id, name, start_at, end_at, pre_scoring_start_at, pre_scoring_end_at, location, status, timezone, archived_at";
 
 const EVENT_DETAIL_SELECT = "event_id, name, description, host_org, is_active";
 
@@ -15,6 +15,20 @@ export async function fetchEventInstanceRows() {
     const { data, error } = await supabase
         .from("event_instance")
         .select(EVENT_INSTANCE_LIST_SELECT)
+        .is("removed_at", null)
+        .is("archived_at", null)
+        .order("created_at", { ascending: false });
+
+    if (error) throw error;
+    return data ?? [];
+}
+
+export async function fetchArchivedEventInstanceRows() {
+    const { data, error } = await supabase
+        .from("event_instance")
+        .select(EVENT_INSTANCE_LIST_SELECT)
+        .is("removed_at", null)
+        .not("archived_at", "is", null)
         .order("created_at", { ascending: false });
 
     if (error) throw error;
@@ -38,6 +52,7 @@ export async function fetchEventInstanceById(eventInstanceId) {
         .from("event_instance")
         .select(EVENT_INSTANCE_DETAIL_SELECT)
         .eq("event_instance_id", eventInstanceId)
+        .is("removed_at", null)
         .single();
 
     if (error) throw error;

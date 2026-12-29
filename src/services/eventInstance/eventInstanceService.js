@@ -3,6 +3,7 @@ import {
     createEvent,
     createEventInstance,
     deleteEventInstanceAndData,
+    fetchArchivedEventInstanceRows,
     fetchEventById,
     fetchEventByIds,
     fetchEventInstanceById,
@@ -38,6 +39,19 @@ export async function fetchEventInstances() {
     return mapEventInstanceSummaries(instances, events);
 }
 
+// Fetches archived (not removed) event instances, same shape as fetchEventInstances.
+export async function fetchArchivedEventInstances() {
+    const instances = await fetchArchivedEventInstanceRows();
+    if (!instances.length) return [];
+
+    const eventIds = [
+        ...new Set(instances.map((instance) => instance.event_id)),
+    ];
+    const events = await fetchEventByIds(eventIds);
+
+    return mapEventInstanceSummaries(instances, events);
+}
+
 // Fetches full details for a single event instance including tracks.
 export async function fetchEventInstanceDetails(eventInstanceId) {
     const instance = await fetchEventInstanceById(eventInstanceId);
@@ -54,6 +68,14 @@ export async function fetchEventInstanceDetails(eventInstanceId) {
 // the instance name exactly; the database function enforces this.
 export async function deleteEventInstance(eventInstanceId, confirmName) {
     return deleteEventInstanceAndData(eventInstanceId, confirmName);
+}
+
+// Archives/unarchives an event instance. Archived events are hidden from the
+// normal event list but stay visible on the Archived page.
+export async function setEventInstanceArchived(eventInstanceId, isArchived) {
+    await updateEventInstanceById(eventInstanceId, {
+        archived_at: isArchived ? new Date().toISOString() : null,
+    });
 }
 
 // Creates event, event instance, and tracks from admin form data.

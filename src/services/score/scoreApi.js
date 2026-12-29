@@ -78,6 +78,7 @@ export async function fetchEventInstanceStatusByTrack(trackId) {
         .from("event_instance")
         .select("status")
         .eq("event_instance_id", trackData.event_instance_id)
+        .is("removed_at", null)
         .maybeSingle();
 
     if (error) throw error;

@@ -6,6 +6,7 @@ import {
     HiLogout,
     HiUser,
     HiClipboardCheck,
+    HiArchive,
 } from "react-icons/hi";
 import BrandLogo from "./Logo.jsx";
 
@@ -41,6 +42,11 @@ export default function Sidebar({ isOpen, setIsOpen }) {
                       icon: HiPlus,
                       label: "Create Event",
                       path: "/admin/create-event",
+                  },
+                  {
+                      icon: HiArchive,
+                      label: "Archived",
+                      path: "/admin/archived",
                   },
               ]
             : []),

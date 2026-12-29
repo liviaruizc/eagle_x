@@ -36,6 +36,7 @@ export function mapEventInstanceDetails(instance, event, tracks, trackTypes) {
         location: instance.location,
         status: instance.status,
         timezone: instance.timezone,
+        archivedAt: instance.archived_at,
         event: {
             id: event.event_id,
             name: event.name,
